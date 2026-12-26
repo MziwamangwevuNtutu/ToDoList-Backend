@@ -17,7 +17,6 @@ import java.util.Optional;
 
 @RestController
 @RequestMapping("/api/todos")
-@CrossOrigin(origins = "http://localhost:3000")
 public class TodoController {
 
     @Autowired
@@ -90,7 +89,6 @@ public class TodoController {
             return ResponseEntity.status(HttpStatus.FORBIDDEN).build();
         }
 
-        // SAFE UPDATE: Only update fields if they are provided, otherwise keep existing values
         Todo todoToUpdate = new Todo.TodoBuilder()
                 .copy(existingTodo)
                 .setTitle(updatedTodo.getTitle() != null ? updatedTodo.getTitle() : existingTodo.getTitle())
